@@ -101,3 +101,7 @@ npm run dev
 | `packages/core` | 股息率、账本和提醒计算 |
 | `database/migrations` | PostgreSQL 迁移 |
 | `deploy/cloudflare` | Workers 配置、API 代理和代理测试 |
+
+## 许可证
+
+项目代码采用 MIT 许可证，允许自行部署、修改和分发。分发副本或代码的实质部分时，请保留版权和许可声明。第三方依赖适用各自的许可证。[查看 MIT 许可证](LICENSE)
