@@ -1,0 +1,13 @@
+{
+  "name": "@dividend-radar/web",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@dividend-radar/contracts": "*",
+    "@dividend-radar/core": "*",
+    "@dividend-radar/experience": "*",
+    "@fontsource-variable/inter": "5.3.0",
+    "@fontsource-variable/noto-sans-sc": "5.3.1"
+  }
+}

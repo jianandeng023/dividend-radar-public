@@ -1,0 +1,15 @@
+[Unit]
+Description=Dividend Radar dev validated database backup
+
+StartLimitIntervalSec=1h
+StartLimitBurst=3
+
+[Service]
+Type=oneshot
+Restart=on-failure
+RestartSec=5min
+WorkingDirectory=@ROOT@
+ExecStart=/bin/bash @ROOT@/scripts/backup.sh
+ExecStopPost=/bin/bash @ROOT@/scripts/ops-service-result.sh backup
+TimeoutStartSec=15min
+UMask=0077

@@ -1,0 +1,10 @@
+.context { margin-top: 8px; max-width: 540px; color: var(--muted); font-size: 12px; }
+.context summary { display: flex; align-items: center; flex-wrap: wrap; gap: 7px; cursor: pointer; width: fit-content; }
+.context[data-attention="true"] summary { color: var(--danger); }
+.dot { width: 6px; height: 6px; border-radius: 50%; background: var(--subtle); flex: 0 0 auto; }
+.dot[data-active="true"] { background: var(--green-strong); }
+.hint { color: var(--subtle); font-size: 11px; border-bottom: 1px dotted currentColor; }
+.explanation { padding: 10px 12px; margin-top: 8px; border: 1px solid var(--line); border-radius: 10px; background: var(--panel-elevated); line-height: 1.7; }
+.explanation p { margin: 0 0 5px; }
+.sources { display: flex; gap: 4px 12px; flex-wrap: wrap; }
+.sources a { color: var(--blue-strong); }

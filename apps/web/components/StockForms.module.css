@@ -1,0 +1,223 @@
+.detailIntro {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 4px;
+}
+
+.detailIntro > div {
+  display: grid;
+  gap: 4px;
+  font-size: 13px;
+  margin: 0;
+}
+
+.detailDialog :global(.detail-metrics) span {
+  font-size: 13px;
+}
+
+.detailDialog :global(.detail-metrics) strong {
+  font-size: 16px;
+}
+
+.dpsInfo {
+  display: grid;
+  gap: 4px;
+  margin-top: 14px;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  color: var(--muted);
+  background: var(--panel-elevated);
+  font-size: 13px;
+}
+
+.dpsInfo strong {
+  color: var(--ink);
+}
+
+.yieldScale {
+  margin-top: 16px;
+}
+
+.yieldScale > p {
+  margin-bottom: 8px;
+  color: var(--ink);
+  font-size: 13px;
+}
+
+.yieldScale > p span {
+  color: var(--muted);
+  display: inline-block;
+  margin-inline-start: 8px;
+}
+
+.detailDialog :global(.detail-level-row) p {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.detailDialog :global(.detail-level-row) strong {
+  font-size: 14px;
+}
+
+.positionActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.positionActions button {
+  min-height: 36px;
+  padding: 0 10px;
+  font-size: 13px;
+}
+
+.positionForm {
+  margin-top: 14px;
+}
+
+.positionForm label {
+  font-size: 13px;
+}
+
+.positionForm input {
+  font-size: 16px;
+}
+
+.positionFormActions {
+  display: flex;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.klineControls > button {
+  min-height: 40px;
+  min-width: 42px;
+  font-size: 13px;
+}
+
+.chartNotice {
+  margin-top: 10px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.levelDialog .levelList {
+  max-height: none;
+  overflow: visible;
+}
+
+.levelDialog :global(.level-actions) > button {
+  flex: 0 0 44px;
+  width: 44px;
+  height: 44px;
+}
+
+.levelDialog :global(.level-item) p,
+.levelDialog :global(.level-item) span {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.levelDialog :global(.level-item) strong,
+.levelDialog :global(.level-form) label {
+  font-size: 14px;
+}
+
+.levelDialog :global(.level-form) input {
+  font-size: 16px;
+}
+
+.yieldField,
+.amountField {
+  display: grid;
+  gap: 7px;
+}
+
+.amountHint {
+  min-height: 1.5em;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.5;
+  font-variant-numeric: tabular-nums;
+}
+
+.yieldInput {
+  position: relative;
+}
+
+.levelDialog .yieldInput input {
+  padding-right: 48px;
+  appearance: textfield;
+}
+
+.yieldInput input::-webkit-inner-spin-button,
+.yieldInput input::-webkit-outer-spin-button {
+  appearance: none;
+  margin: 0;
+}
+
+.yieldControls {
+  position: absolute;
+  right: 4px;
+  top: 2px;
+  bottom: 2px;
+  display: grid;
+  width: 40px;
+}
+
+.yieldControls button {
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: 4px;
+  color: var(--muted);
+  background: transparent;
+}
+
+.yieldControls button:hover {
+  color: var(--ink);
+  background: var(--blue-soft);
+}
+
+.preview {
+  padding: 12px;
+  border-radius: 8px;
+  background: var(--blue-soft);
+  color: var(--blue-strong);
+  font-size: 14px;
+}
+
+.levelDialog .levelActions {
+  position: sticky;
+  bottom: -24px;
+  padding: 10px 0;
+  background: var(--panel);
+}
+
+@media (max-width: 600px) {
+  .detailIntro > button {
+    min-height: 44px;
+    width: 100%;
+  }
+
+  .detailDialog :global(.detail-action-bar) {
+    display: grid;
+    gap: 8px;
+  }
+
+  .detailDialog :global(.resolution-actions) > button,
+  .klineControls > button,
+  .positionActions button {
+    min-height: 44px;
+    min-width: 44px;
+  }
+
+  .levelDialog .levelActions {
+    bottom: -19px;
+  }
+}

@@ -1,0 +1,130 @@
+.menuAvatar {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 50%;
+}
+
+.panel {
+  width: min(100%, 500px);
+}
+
+.avatarSection {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.preview {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 128px;
+  height: 128px;
+  flex: 0 0 128px;
+  overflow: hidden;
+  border: 1px solid var(--line-strong);
+  border-radius: 50%;
+  background: var(--blue-soft);
+  color: var(--blue-strong);
+  font-size: 40px;
+  font-weight: 650;
+}
+
+.preview img {
+  position: absolute;
+  max-width: none;
+}
+
+.preview img.existingAvatar {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.avatarActions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.avatarActions p {
+  flex-basis: 100%;
+}
+
+.panel .upload {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--muted);
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.upload input[type="file"] {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.upload:focus-within {
+  outline: 2px solid var(--blue-strong);
+  outline-offset: 2px;
+}
+
+.cropControls {
+  display: grid;
+  gap: 8px;
+  padding: 12px;
+  border-radius: 8px;
+  background: var(--panel-elevated);
+}
+
+.panel .cropControls label {
+  display: grid;
+  grid-template-columns: 60px minmax(0, 1fr);
+  align-items: center;
+  gap: 10px;
+}
+
+.panel .cropControls input[type="range"] {
+  width: 100%;
+  height: auto;
+  padding: 0;
+  accent-color: var(--blue-strong);
+}
+
+.email {
+  display: grid;
+  gap: 5px;
+  color: var(--muted);
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+
+.email strong {
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 500;
+}
+
+@media (max-width: 600px) {
+  .avatarSection {
+    gap: 14px;
+  }
+
+  .preview {
+    width: 104px;
+    height: 104px;
+    flex-basis: 104px;
+  }
+
+  .avatarActions .text-button {
+    min-height: 44px;
+  }
+}

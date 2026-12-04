@@ -1,0 +1,114 @@
+.alert-center-panel .alert-center-nav {
+  flex-wrap: wrap;
+  overflow: visible;
+}
+
+.alert-center-nav .alert-tab {
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 13px;
+}
+
+.alert-center-explainer {
+  margin: 16px 0 12px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.alert-center-notice,
+.alert-rule-actions,
+.alert-record-actions,
+.alert-history-pagination {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.alert-filter {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 14px 0;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.alert-filter select {
+  min-height: 36px;
+  color: var(--ink);
+  background: var(--panel);
+  border: 1px solid var(--line-strong);
+  border-radius: 8px;
+  padding: 4px 8px;
+}
+
+.alert-stock-heading strong,
+.alert-entry strong { font-size: 14px; }
+.alert-entry p { margin: 3px 0; color: var(--muted); font-size: 13px; }
+
+.alert-record-list { margin: 12px 0 0; padding: 0; list-style: none; }
+
+.alert-record {
+  padding: 14px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.alert-record:last-child { border-bottom: 0; }
+
+.alert-record-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.alert-record-heading strong { font-size: 15px; }
+.alert-record-heading .resolution-badge { font-size: 11px; }
+.alert-record > p { margin: 4px 0; font-size: 13px; }
+
+.alert-record-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.alert-record-actions { margin-top: 9px; }
+
+.alert-record-actions .resolution-actions button,
+.alert-record-actions .outline-button {
+  min-height: 36px;
+  font-size: 12px;
+}
+
+.alert-record-detail { min-height: 36px; }
+.alert-history-pagination { justify-content: center; margin: 16px 0 4px; font-size: 13px; }
+
+.alert-center-load-error {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin: 12px 0;
+  padding: 10px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+@media (max-width: 600px) {
+  .alert-center-panel .alert-center-nav { gap: 2px 4px; }
+  .alert-center-nav .alert-tab { padding-inline: 6px; }
+  .alert-record-actions .resolution-actions button,
+  .alert-center-panel .outline-button,
+  .alert-center-panel .text-button { min-height: 44px; }
+  .alert-filter select { min-height: 44px; font-size: 16px; }
+  .alert-stock-heading { flex-wrap: wrap; gap: 6px; }
+}

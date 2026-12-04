@@ -1,0 +1,148 @@
+.form {
+  gap: 16px;
+}
+
+.selection {
+  display: grid;
+  gap: 5px;
+  padding: 11px 13px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: var(--panel-elevated);
+}
+
+.count {
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.names {
+  min-width: 0;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.names summary {
+  width: fit-content;
+  padding-block: 4px;
+  color: var(--blue-strong);
+  cursor: pointer;
+}
+
+.names summary:focus-visible {
+  outline: 2px solid var(--blue-strong);
+  outline-offset: 3px;
+}
+
+.names ul {
+  display: grid;
+  gap: 6px;
+  max-height: 138px;
+  margin: 6px 0 0;
+  padding: 0;
+  overflow-y: auto;
+  list-style: none;
+}
+
+.names li {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  overflow-wrap: anywhere;
+}
+
+.names li strong {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.names li span {
+  flex-shrink: 0;
+}
+
+.modeField {
+  display: grid;
+  gap: 8px;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.modeField legend {
+  margin-bottom: 8px;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 650;
+}
+
+.form .option {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  min-height: 44px;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--panel);
+  cursor: pointer;
+}
+
+.form .option.selected {
+  border-color: var(--blue);
+  background: var(--blue-soft);
+}
+
+.form .option input[type="radio"] {
+  flex: 0 0 auto;
+  width: 18px;
+  height: 18px;
+  margin-top: 4px;
+  padding: 0;
+  border: revert;
+  background: revert;
+  accent-color: var(--blue-strong);
+}
+
+.option > span {
+  display: grid;
+  gap: 3px;
+  min-width: 0;
+}
+
+.option strong {
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 650;
+  overflow-wrap: anywhere;
+}
+
+.option small, .hint {
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.55;
+}
+
+.preview {
+  color: var(--ink);
+  font-size: 13px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+.warning {
+  padding: 10px 12px;
+  border: 1px solid var(--amber);
+  border-radius: 8px;
+  background: var(--amber-soft);
+  color: var(--amber);
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+@media (max-width: 600px) {
+  .form { gap: 13px; }
+  .form .option { min-height: 48px; }
+  .names summary { min-height: 36px; display: inline-flex; align-items: center; }
+}

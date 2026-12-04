@@ -1,0 +1,9 @@
+{
+  "name": "@dividend-radar/worker",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@dividend-radar/core": "*"
+  }
+}

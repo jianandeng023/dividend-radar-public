@@ -1,0 +1,5 @@
+.toast { position: fixed; z-index: 9; bottom: max(20px, env(safe-area-inset-bottom)); left: 50%; transform: translateX(-50%); display: flex; align-items: center; gap: 14px; width: max-content; max-width: min(640px, calc(100vw - 24px)); padding: 14px 16px; background: var(--panel); color: var(--ink); border: 1px solid var(--line-strong); border-radius: 12px; box-shadow: var(--shadow); }
+.toast p { margin: 0; font-size: 14px; line-height: 1.6; }
+.toast small { display: block; margin-top: 4px; color: var(--muted); font-size: 12px; }
+.toast > button { flex-shrink: 0; }
+@media (max-width: 640px) { .toast { gap: 8px; padding: 12px; bottom: max(10px, env(safe-area-inset-bottom)); } }

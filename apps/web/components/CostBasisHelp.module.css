@@ -1,0 +1,24 @@
+.help {
+  margin-block: 12px;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  color: var(--muted);
+  background: var(--panel-elevated);
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.help summary {
+  color: var(--blue-strong);
+  cursor: pointer;
+}
+
+.help summary:focus-visible {
+  outline: 2px solid var(--blue-strong);
+  outline-offset: 3px;
+}
+
+.help p {
+  margin-top: 8px;
+}

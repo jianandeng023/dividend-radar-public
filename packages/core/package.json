@@ -1,0 +1,14 @@
+{
+  "name": "@dividend-radar/core",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./*": "./src/*.ts"
+  },
+  "dependencies": {
+    "@dividend-radar/contracts": "*",
+    "decimal.js": "^10.4.3"
+  }
+}

@@ -1,0 +1,84 @@
+.panel { width: min(1120px, 100%); max-width: 1120px; }
+.root { color: var(--ink); font-size: 14px; }
+.tabs { display: flex; gap: 6px; flex-wrap: wrap; border-bottom: 1px solid var(--line); padding-bottom: 12px; margin-bottom: 18px; }
+.tabs button { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 42px; padding: 8px 13px; border: 1px solid transparent; border-radius: 8px; color: var(--muted); background: transparent; cursor: pointer; }
+.tabs button[aria-pressed="true"] { color: var(--blue-strong); background: var(--blue-soft); border-color: var(--line); font-weight: 650; }
+.metrics { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-block: 14px; }
+.metric { display: grid; gap: 6px; min-width: 0; background: var(--panel-elevated); border: 1px solid var(--line); border-radius: 10px; padding: 14px; }
+.metric span { font-size: 12px; color: var(--muted); }
+.metric strong { font-size: 22px; font-family: var(--font-data); font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.hint { color: var(--muted); line-height: 1.7; font-size: 13px; margin-block: 10px; }
+.notice { background: var(--blue-soft); color: var(--blue-strong); border-radius: 8px; border: 1px solid var(--line); padding: 10px 12px; margin-block: 10px; line-height: 1.6; }
+.error { color: var(--danger); background: var(--danger-soft); padding: 10px 12px; border-radius: 8px; margin-block: 10px; line-height: 1.6; }
+.toolbar { display: flex; gap: 10px; align-items: center; justify-content: space-between; flex-wrap: wrap; margin-block: 16px 12px; }
+.toolbar h3, .section h3 { margin: 0; font-size: 16px; }
+.actions { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.filter, .form input, .form select, .form textarea, .importBox textarea { min-height: 42px; border: 1px solid var(--line-strong); border-radius: 8px; background: var(--panel); color: var(--ink); padding: 8px 10px; max-width: 100%; font: inherit; }
+.form { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: start; gap: 12px; background: var(--panel-elevated); border: 1px solid var(--line); border-radius: 10px; padding: 16px; margin-block: 12px 20px; }
+.form label { display: grid; gap: 7px; min-width: 0; font-size: 13px; font-weight: 550; }
+.form input, .form select, .form textarea { width: 100%; font-size: 16px; font-weight: 400; }
+.form textarea { resize: vertical; }
+.tradeAmount { display: grid; align-content: start; gap: 7px; min-width: 0; }
+.tradeAmount input { color: var(--blue-strong); background: var(--blue-soft); font-variant-numeric: tabular-nums; }
+.tradeAmount small { color: var(--muted); font-size: 12px; line-height: 1.5; }
+.wide { grid-column: 1 / -1; }
+.form .actions { justify-content: flex-end; }
+.form .duplicateConfirmation { display: flex; align-items: center; min-height: 44px; }
+.form .duplicateConfirmation input { width: auto; min-height: 0; }
+.tableWrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 10px; }
+.table { width: 100%; border-collapse: collapse; text-align: left; font-size: 13px; }
+.table th { font-weight: 550; background: var(--panel-elevated); color: var(--muted); }
+.table th, .table td { padding: 12px 10px; border-bottom: 1px solid var(--line); vertical-align: middle; white-space: nowrap; }
+.table tr:last-child td { border-bottom: 0; }
+.table td strong { display: block; font-size: 14px; }
+.table td small { display: block; color: var(--muted); margin-top: 4px; }
+.table td .actions { flex-wrap: nowrap; }
+.table td button { min-height: 36px; font-size: 12px; }
+.numeric { font-family: var(--font-data); font-variant-numeric: tabular-nums; }
+.empty { color: var(--muted); text-align: center; padding: 32px 16px; border: 1px dashed var(--line-strong); border-radius: 10px; line-height: 1.8; }
+.recordList { display: grid; gap: 10px; margin-block: 14px; list-style: none; padding: 0; }
+.record { border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; }
+.recordHeader { display: flex; gap: 8px; align-items: start; justify-content: space-between; flex-wrap: wrap; }
+.recordHeader strong { font-size: 14px; }
+.recordMeta { display: flex; gap: 8px 16px; flex-wrap: wrap; color: var(--muted); font-size: 13px; margin-block: 8px; line-height: 1.7; }
+.record p { overflow-wrap: anywhere; font-size: 13px; line-height: 1.7; margin-block: 6px; color: var(--muted); }
+.record .actions { justify-content: flex-end; }
+.record button { min-height: 36px; font-size: 13px; }
+.voided { opacity: .7; border-style: dashed; }
+.badge { display: inline-block; background: var(--panel-elevated); color: var(--muted); border-radius: 20px; padding: 4px 8px; font-size: 12px; }
+.section { margin-top: 22px; }
+.section h3 { padding-bottom: 10px; border-bottom: 1px solid var(--line); }
+.exportGrid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-block: 14px; }
+.exportGrid button { justify-content: center; gap: 6px; }
+.importBox { display: grid; gap: 12px; margin-block: 16px; }
+.importBox textarea { min-height: 140px; width: 100%; font-family: var(--font-data); resize: vertical; }
+.importBox label { display: grid; gap: 8px; font-size: 13px; }
+.source { color: var(--blue-strong); text-decoration: underline; font-size: 13px; }
+.annualBreakdown { margin-block: 12px; }
+.annualDividends { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 170px), 1fr)); gap: 10px; margin-top: 8px; }
+.annualDividend { display: grid; gap: 6px; min-width: 0; padding: 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--panel-elevated); }
+.annualDividend > span, .annualDividend > small { color: var(--muted); font-size: 12px; line-height: 1.5; }
+.annualDividend > strong { font-size: 17px; overflow-wrap: anywhere; }
+.otherYears { margin-top: 12px; }
+.otherYears summary { color: var(--blue-strong); cursor: pointer; font-size: 13px; }
+@media (max-width: 700px) {
+ .metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+ .metric { padding: 11px; }
+ .metric strong { font-size: 19px; }
+ .form { grid-template-columns: repeat(2, minmax(0, 1fr)); padding: 12px; }
+ .exportGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+ .tabs { gap: 3px; }
+ .tabs button { flex: 1 1 calc(50% - 6px); min-height: 44px; padding-inline: 6px; }
+ .filter, .form input, .form select, .form textarea, .importBox textarea { min-height: 44px; font-size: 16px; }
+ .root button { min-height: 44px; }
+ .tableWrap { overflow: visible; border: none; }
+ .table, .table tbody { display: block; }
+ .table thead { display: none; }
+ .table tr { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); padding: 12px; border: 1px solid var(--line); border-radius: 10px; margin-bottom: 10px; gap: 12px; }
+ .table td { display: block; padding: 0; border: none; white-space: normal; overflow-wrap: anywhere; }
+ .table td::before { content: attr(data-label); display: block; color: var(--muted); font-size: 12px; margin-bottom: 5px; }
+ .table td:first-child, .table td:last-child { grid-column: 1 / -1; }
+ .table td .actions { flex-wrap: wrap; }
+ .table td:first-child::before, .table td:last-child::before { display: none; }
+}
+@media (max-width: 380px) { .form { grid-template-columns: minmax(0, 1fr); } }

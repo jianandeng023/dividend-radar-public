@@ -1,0 +1,10 @@
+[Unit]
+Description=Dividend Radar dev network and web recovery
+
+[Service]
+Type=oneshot
+WorkingDirectory=@ROOT@
+ExecStart=/bin/bash @ROOT@/scripts/recover-dev.sh
+ExecStopPost=/bin/bash @ROOT@/scripts/ops-service-result.sh recovery
+TimeoutStartSec=120
+UMask=0077

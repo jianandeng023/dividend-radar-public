@@ -1,0 +1,4 @@
+services:
+  web:
+    ports:
+      - "${WEB_TAILSCALE_BIND_ADDRESS:?Set WEB_TAILSCALE_BIND_ADDRESS}:${WEB_PORT:-3000}:3000"

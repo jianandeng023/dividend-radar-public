@@ -1,0 +1,11 @@
+.menu { position: fixed; inset: auto; top: var(--menu-top, 0); left: var(--menu-left, 0); margin: 0; width: 240px; max-width: calc(100vw - 16px); padding: 7px; background: var(--panel); color: var(--ink); border: 1px solid var(--line-strong); border-radius: 12px; box-shadow: var(--shadow); }
+.menu:popover-open { display: grid; animation: appear 140ms ease-out; }
+.title { color: var(--muted); font-size: 12px; padding: 7px 10px; overflow-wrap: anywhere; }
+.menu button { display: flex; align-items: center; gap: 10px; width: 100%; padding: 12px 10px; min-height: 44px; text-align: left; background: transparent; color: inherit; border: 0; border-radius: 7px; font-size: 14px; overflow-wrap: anywhere; }
+.menu button svg { flex-shrink: 0; }
+.menu button:hover, .menu button:focus-visible { background: var(--panel-elevated); outline: 2px solid var(--line-strong); outline-offset: -2px; }
+.menu .danger { color: var(--danger); }
+.separator { border-top: 1px solid var(--line); margin: 4px; }
+@keyframes appear { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+@media (max-width: 640px) { .menu { top: auto; left: 8px; right: 8px; bottom: max(8px, env(safe-area-inset-bottom)); width: auto; max-width: none; padding: 12px; border-radius: 16px; } .menu::backdrop { background: rgb(0 0 0 / .22); } }
+@media (prefers-reduced-motion: reduce) { .menu:popover-open { animation: none; } }

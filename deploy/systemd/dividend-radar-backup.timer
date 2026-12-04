@@ -1,0 +1,11 @@
+[Unit]
+Description=Daily Dividend Radar dev backup
+
+[Timer]
+OnCalendar=*-*-* 03:10:00 Asia/Shanghai
+Persistent=true
+RandomizedDelaySec=300
+Unit=dividend-radar-backup.service
+
+[Install]
+WantedBy=timers.target

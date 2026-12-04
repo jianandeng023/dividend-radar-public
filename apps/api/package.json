@@ -1,0 +1,15 @@
+{
+  "name": "@dividend-radar/api",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@dividend-radar/contracts": "*",
+    "@dividend-radar/core": "*",
+    "nodemailer": "10.4.0",
+    "sharp": "0.35.5"
+  },
+  "devDependencies": {
+    "@types/nodemailer": "8.0.2"
+  }
+}

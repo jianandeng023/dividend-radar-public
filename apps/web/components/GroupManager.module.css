@@ -1,0 +1,49 @@
+.colorField {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.colorField legend {
+  margin-bottom: 8px;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 650;
+}
+
+.palette {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.swatch {
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgb(38 58 73 / 0.25);
+  border-radius: 9px;
+  color: #263a49;
+}
+
+.swatch[aria-pressed="true"] {
+  outline: 2px solid var(--blue-strong);
+  outline-offset: 2px;
+}
+
+.palette .customColor {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.customColor input[type="color"] {
+  width: 36px;
+  height: 36px;
+  padding: 2px;
+  cursor: pointer;
+}

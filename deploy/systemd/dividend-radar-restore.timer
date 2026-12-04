@@ -1,0 +1,11 @@
+[Unit]
+Description=Weekly Dividend Radar isolated restore verification
+
+[Timer]
+OnCalendar=Sun *-*-* 04:10:00 Asia/Shanghai
+Persistent=true
+RandomizedDelaySec=300
+Unit=dividend-radar-restore.service
+
+[Install]
+WantedBy=timers.target

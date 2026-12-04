@@ -1,0 +1,57 @@
+.brandRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 26px;
+}
+
+.brandRow > :global(.auth-brand) {
+  margin: 0;
+}
+
+.panel :global(.auth-intro),
+.panel :global(.auth-form) label,
+.panel :global(.auth-switch),
+.panel :global(.auth-switch-button) {
+  font-size: 14px;
+}
+
+.panel :global(.auth-form) input {
+  height: 44px;
+  font-size: 16px;
+}
+
+.passwordField {
+  display: grid;
+  gap: 7px;
+}
+
+.passwordControl {
+  position: relative;
+}
+
+.panel .passwordControl > input {
+  padding-inline-end: 50px;
+}
+
+.passwordControl > button {
+  position: absolute;
+  inset: 0 0 0 auto;
+  width: 44px;
+  height: 44px;
+}
+
+.recovery {
+  display: inline-flex;
+  margin-top: 14px;
+  padding: 6px 0;
+  color: var(--blue-strong);
+  font-size: 13px;
+}
+
+@media (max-width: 400px) {
+  .panel:global(.auth-panel) {
+    padding: 24px;
+  }
+}
