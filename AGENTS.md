@@ -12,9 +12,8 @@ Dividend Radar 是 A 股股息率自选股与买入提醒系统。用户可以�
 - `packages/core/`：股息率计算、买入档位、提醒状态机、Provider 和监控编排。
 - `database/migrations/`：自托管 PostgreSQL schema 版本。
 - `deploy/cloudflare/`：公开网页的 Workers 配置与同源 `/api/*` 代理。
-- `docs/`：技术规格、开发记录、数据库说明和自托管部署流程。
 
-公网网页由 Cloudflare Workers 发布。Docker Compose 在 WSL 主机运行 Express API、后台任务、PostgreSQL 和局域网 Web。历史账号与投资数据通过本地 JSON 导出文件一次性导入。部署和数据库流程见 `docs/自托管部署.md` 和 `docs/数据库说明.md`。
+公网网页由 Cloudflare Workers 发布。Docker Compose 在 WSL 主机运行 Express API、后台任务、PostgreSQL 和局域网 Web。历史账号与投资数据通过本地 JSON 导出文件一次性导入。部署步骤见 `README.md`。
 - **角色镜像（2026-11-06 拆分完成）**：`Dockerfile` 使用共享 `base` 依赖层 + `web` / `api` / `worker` 三个角色 target，`migrate` 复用 api 镜像、仅 `command` 不同；Compose 中每个服务使用自己的 `image` 与 `build.target`。原先「四服务共用一个镜像」的技术债已消除，各角色可独立重建、重启与回滚。标准构建需要 Docker Hub 和 npm registry 网络访问，离线环境使用 `scripts/build-local-image.sh`（`npm run build:images`）。
 
 ## 修改规范
@@ -23,13 +22,12 @@ Dividend Radar 是 A 股股息率自选股与买入提醒系统。用户可以�
 - 保持 `packages/core` 为可测试的业务逻辑；HTTP、SQL、UI 不重复实现金融计算。
 - 所有用户数据接口必须从服务端 session 获取用户 ID，并在每条 SQL 中按该用户隔离。禁止信任请求体里的 user ID。
 - 提醒历史和提醒状态必须在同一数据库事务内写入；外部行情或推送失败不能伪造成功结果。
-- 环境密钥不得提交或写入日志。部署变量参考 `.env.example`，运行和备份说明参考 `docs/自托管部署.md`。
-- 变更接口、架构、数据库或部署行为时同步更新 `docs/开发记录.md` 及相应专题文档。
+- 环境密钥不得提交或写入日志。部署变量参考 `.env.example`。
 - 保留无关及并发中的用户修改；不要未经明确要求 push、发布、修改线上权限或删除外部数据。
 
 ## 验证
 
-- 核心逻辑改动：按仓库开发记录验证测试和 TypeScript 类型。
+- 核心逻辑改动：执行 `npm test` 和 `npm run typecheck:all`。
 - Web 改动：按 `apps/web/AGENTS.md` 阅读当前安装版本的 Next.js 文档后再编辑，并执行 Web 类型检查和构建。
 - 数据库、API、worker 改动：使用临时 PostgreSQL 验证迁移与数据边界；不得针对用户的正式数据库做测试。
 - 提交前检查 `git status`、`git diff` 和 `git diff --check`，确认提交不含密钥或无关变动。
@@ -70,4 +68,3 @@ Dividend Radar 是 A 股股息率自选股与买入提醒系统。用户可以�
 - **正式版按用户授权发布**。`dev` 验收后将获准的提交同步到 `main`，从 `main` 构建并发布正式 Workers 网页。若涉及 API 契约或迁移，按本次发布范围同步更新正式 Compose 服务。
 - 重建 `dev` 部署前先确认目标 compose 项目与端口，只操作 3000 对应的项目；`docker compose down -v` 会删除 PostgreSQL 数据卷，禁止使用。
 - **Compose 镜像每个角色各留两个**。角色镜像为 `dividend-radar-web:local` / `dividend-radar-api:local` / `dividend-radar-worker:local`（migrate 复用 api 镜像，只覆盖 command）。每次部署验证成功后，每个角色只保留「上一版备份」和「当前最新」两个 tag。上一版 tag 为 `dividend-radar-<role>:local-backup-YYYYMMDD-<代号>`，当前运行版本保持 `dividend-radar-<role>:local`。同一次 Compose 整套构建的角色使用同一个 git SHA。只清理本项目镜像。
-- 其余部署流程以 `docs/自托管部署.md` 为准。

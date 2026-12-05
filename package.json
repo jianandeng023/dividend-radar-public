@@ -27,7 +27,8 @@
     "migrate": "tsx apps/api/src/migrate.ts",
     "migrate:data": "tsx apps/api/src/migrate-data.ts",
     "start:web": "next start apps/web --hostname 0.0.0.0 --port 3000",
-    "test:browser": "node scripts/browser-smoke.mjs && node scripts/browser-investments.mjs"
+    "test:browser": "node scripts/browser-smoke.mjs && node scripts/browser-investments.mjs",
+    "test:prototype": "node scripts/browser-assistant-prototype.mjs"
   },
   "dependencies": {
     "@tanstack/react-query": "^5.106.1",
